@@ -1,0 +1,113 @@
+#-----------------------------
+# Environment & Security
+#-----------------------------
+# NEVER commit real credentials
+.env
+
+#-----------------------------
+# Composer Dependencies
+#-----------------------------
+# vendor/
+
+#-----------------------------
+# Operating System Files
+#-----------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+#-----------------------------
+# Writable Directory
+#-----------------------------
+writable/cache/*
+!writable/cache/index.html
+!writable/cache/.htaccess
+
+writable/logs/*
+!writable/logs/index.html
+
+writable/session/*
+!writable/session/index.html
+
+writable/uploads/*
+!writable/uploads/index.html
+
+writable/debugbar/*
+
+php_errors.log
+
+#-----------------------------
+# Test Files
+#-----------------------------
+tests/coverage*
+phpunit
+/results/
+/phpunit*.xml
+/.phpunit.*.cache
+
+#-----------------------------
+# User Guide Temp Files
+#-----------------------------
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
+
+#-----------------------------
+# IDE / Editor Files
+#-----------------------------
+# JetBrains (PHPStorm, etc.)
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Netbeans
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+nbactions.xml
+nb-configuration.xml
+.nb-gradle/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+.phpintel
+
+# Modules Testing
+_modules/*
+
+# phpenv
+.php-version
+
+#-----------------------------
+# Misc
+#-----------------------------
+/api/
+.vagrant
+Vagrantfile

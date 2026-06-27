@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkUp - Project Documentation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f5f5f5;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .slide {
+        page-break-after: always;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 40px;
+        position: relative;
+      }
+
+      /* Slide 1: Title */
+      .slide-1 {
+        background: linear-gradient(
+          135deg,
+          #004a8a 0%,
+          #0066b3 50%,
+          #00447a 100%
+        );
+        color: white;
+        text-align: center;
+      }
+
+      .slide-1 h1 {
+        font-size: 4em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .slide-1 .subtitle {
+        font-size: 1.5em;
+        margin-bottom: 40px;
+        opacity: 0.95;
+      }
+
+      .slide-1 .tagline {
+        font-size: 1.2em;
+        opacity: 0.9;
+        margin-top: 60px;
+      }
+
+      /* Slide 2: Group Members */
+      .slide-2 {
+        background: white;
+        text-align: center;
+      }
+
+      .slide-2 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 60px;
+      }
+
+      .members {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .member {
+        flex: 1;
+        min-width: 200px;
+        padding: 30px;
+        background: #f0f7ff;
+        border-radius: 10px;
+        border-left: 5px solid #0066b3;
+      }
+
+      .member h3 {
+        color: #004a8a;
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .member p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      /* Slide 3: Project Overview */
+      .slide-3 {
+        background: white;
+      }
+
+      .slide-3 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .content {
+        font-size: 1.1em;
+        line-height: 1.8;
+        color: #555;
+      }
+
+      .content p {
+        margin-bottom: 20px;
+      }
+
+      /* Slide 4: Features */
+      .slide-4 {
+        background: white;
+      }
+
+      .slide-4 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .feature-item {
+        padding: 20px;
+        background: #f0f7ff;
+        border-radius: 8px;
+        border-left: 4px solid #0066b3;
+      }
+
+      .feature-item h3 {
+        color: #004a8a;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+      }
+
+      .feature-item p {
+        color: #666;
+      }
+
+      /* Slide 5: Technical Stack */
+      .slide-5 {
+        background: white;
+      }
+
+      .slide-5 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .tech-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 30px;
+      }
+
+      .tech-category {
+        background: #f0f7ff;
+        padding: 20px;
+        border-radius: 8px;
+        border-top: 3px solid #0066b3;
+      }
+
+      .tech-category h3 {
+        color: #004a8a;
+        margin-bottom: 15px;
+        font-size: 1.1em;
+      }
+
+      .tech-category ul {
+        list-style: none;
+        color: #666;
+      }
+
+      .tech-category li {
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tech-category li:last-child {
+        border-bottom: none;
+      }
+
+      /* Slide 6: Work Completed */
+      .slide-6 {
+        background: white;
+      }
+
+      .slide-6 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .work-list {
+        list-style: none;
+        color: #555;
+        font-size: 1.1em;
+      }
+
+      .work-list li {
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #f0f7ff;
+        border-left: 4px solid #0066b3;
+        border-radius: 4px;
+      }
+
+      .work-list strong {
+        color: #004a8a;
+      }
+
+      /* Slide 7: Screenshots */
+      .slide-7 {
+        background: white;
+      }
+
+      .slide-7 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .screenshots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .screenshot {
+        background: #f0f7ff;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .screenshot img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+      }
+
+      .screenshot p {
+        margin-top: 10px;
+        color: #004a8a;
+        font-weight: 600;
+      }
+
+      /* Slide 8: Challenges & Solutions */
+      .slide-8 {
+        background: white;
+      }
+
+      .slide-8 h2 {
+        color: #004a8a;
+        font-size: 2.5em;
+        margin-bottom: 40px;
+      }
+
+      .challenges {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .challenge-item {
+        padding: 20px;
+        background: #f0f7ff;
+        border-radius: 8px;
+        border-left: 4px solid #0066b3;
+      }
+
+      .challenge-item h3 {
+        color: #d9534f;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .challenge-item .solution {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+      }
+
+      .challenge-item .solution h4 {
+        color: #5cb85c;
+        margin-bottom: 5px;
+        font-size: 0.95em;
+      }
+
+      /* Slide 9: Conclusion */
+      .slide-9 {
+        background: linear-gradient(
+          135deg,
+          #004a8a 0%,
+          #0066b3 50%,
+          #00447a 100%
+        );
+        color: white;
+        text-align: center;
+      }
+
+      .slide-9 h2 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+      }
+
+      .slide-9 p {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        opacity: 0.95;
+      }
+
+      .slide-9 .final-msg {
+        font-size: 1.5em;
+        margin-top: 50px;
+        font-weight: 600;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .container {
+          box-shadow: none;
+        }
+        .slide {
+          page-break-after: always;
+          box-shadow: none;
+          border: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Slide 1: Title -->
+      <div class="slide slide-1">
+        <h1>LinkUp</h1>
+        <p class="subtitle">Real-time Chat & Video Communication Platform</p>
+        <p class="tagline">💬 Connect, Chat & Communicate in Real-Time</p>
+      </div>
+
+      <!-- Slide 2: Group Members -->
+      <div class="slide slide-2">
+        <h2>👥 Group Members</h2>
+        <div class="members">
+          <div class="member">
+            <h3>1. Haseeb Ullah</h3>
+            <p>Full-Stack Developer</p>
+          </div>
+          <div class="member">
+            <h3>2. Sher Shah Suri</h3>
+            <p>Backend Developer</p>
+          </div>
+          <div class="member">
+            <h3>3. Aqeel Shehzad</h3>
+            <p>Frontend Developer</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Project Overview -->
+      <div class="slide slide-3">
+        <h2>📋 Project Overview</h2>
+        <div class="content">
+          <p>
+            <strong>LinkUp</strong> is a modern, real-time chat and video
+            communication platform built with cutting-edge web technologies. It
+            enables users to communicate instantly through text messaging and
+            high-quality video calls over the internet.
+          </p>
+
+          <p>
+            The application provides a
+            <strong>secure, user-friendly interface</strong> for real-time
+            communication with features including:
+          </p>
+          <ul style="margin-left: 30px; margin-top: 10px">
+            <li>✓ Instant messaging between users</li>
+            <li>✓ One-to-one video calling with WebRTC</li>
+            <li>✓ Real-time online status updates</li>
+            <li>✓ User authentication and security</li>
+            <li>✓ Responsive mobile-friendly design</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slide 4: Key Features -->
+      <div class="slide slide-4">
+        <h2>⭐ Key Features</h2>
+        <div class="features">
+          <div class="feature-item">
+            <h3>💬 Real-Time Messaging</h3>
+            <p>
+              Send and receive messages instantly with WebSocket technology for
+              seamless communication.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>📹 Video Calling</h3>
+            <p>
+              High-quality peer-to-peer video calls using WebRTC with automatic
+              ICE candidate routing.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>🟢 Online Status</h3>
+            <p>
+              Real-time online/offline status indicators for all connected
+              users.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>🔒 Secure Authentication</h3>
+            <p>
+              User authentication system with password encryption and session
+              management.
+            </p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Responsive Design</h3>
+            <p>Works seamlessly on desktop, tablet, and mobile devices.</p>
+          </div>
+          <div class="feature-item">
+            <h3>⚡ High Performance</h3>
+            <p>
+              Optimized WebSocket server for handling multiple concurrent
+              connections.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Technical Stack -->
+      <div class="slide slide-5">
+        <h2>🛠️ Technical Stack</h2>
+        <div class="tech-stack">
+          <div class="tech-category">
+            <h3>Backend</h3>
+            <ul>
+              <li>PHP 8.0+</li>
+              <li>CodeIgniter 4</li>
+              <li>MySQL Database</li>
+              <li>Ratchet WebSocket</li>
+            </ul>
+          </div>
+          <div class="tech-category">
+            <h3>Frontend</h3>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript (Vanilla)</li>
+              <li>jQuery</li>
+              <li>Bootstrap 5</li>
+            </ul>
+          </div>
+          <div class="tech-category">
+            <h3>Real-Time Communication</h3>
+            <ul>
+              <li>WebSocket</li>
+              <li>WebRTC</li>
+              <li>STUN Servers</li>
+              <li>ICE Candidates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Work Completed -->
+      <div class="slide slide-6">
+        <h2>✅ Work Completed</h2>
+        <ul class="work-list">
+          <li>
+            <strong>1. User Authentication System</strong> - Implemented secure
+            login/logout functionality with session management
+          </li>
+          <li>
+            <strong>2. WebSocket Server</strong> - Built Ratchet-based WebSocket
+            server for real-time communication on port 8080
+          </li>
+          <li>
+            <strong>3. Messaging System</strong> - Developed bidirectional
+            message routing with proper user identification
+          </li>
+          <li>
+            <strong>4. WebRTC Integration</strong> - Implemented peer-to-peer
+            video calling with SDP offer/answer negotiation
+          </li>
+          <li>
+            <strong>5. ICE Candidate Routing</strong> - Fixed ICE candidate
+            delivery to ensure proper peer connection
+          </li>
+          <li>
+            <strong>6. Online Status Display</strong> - Created real-time user
+            connection status tracking and updates
+          </li>
+          <li>
+            <strong>7. Database Schema</strong> - Designed and optimized
+            database tables for users and connections
+          </li>
+          <li>
+            <strong>8. UI/UX Design</strong> - Built modern, responsive chat
+            interface with video modal
+          </li>
+          <li>
+            <strong>9. Error Handling</strong> - Implemented comprehensive error
+            handling and logging
+          </li>
+          <li>
+            <strong>10. Testing & Debugging</strong> - Tested all features and
+            fixed critical bugs in message routing
+          </li>
+        </ul>
+      </div>
+
+      <!-- Slide 7: Screenshots -->
+      <div class="slide slide-7">
+        <h2>📸 Application Screenshots</h2>
+        <div class="screenshots">
+          <div class="screenshot">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%23004a8a' width='300' height='400'/%3E%3Ctext x='50%' y='50%' fill='white' text-anchor='middle' dy='.3em' font-size='16' font-family='Arial'%3ELogin Page%3C/text%3E%3C/svg%3E"
+              alt="Login Page"
+            />
+            <p>🔐 User Login Page</p>
+          </div>
+          <div class="screenshot">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect fill='%230066b3' width='300' height='400'/%3E%3Ctext x='50%' y='50%' fill='white' text-anchor='middle' dy='.3em' font-size='16' font-family='Arial'%3EChat Interface%3C/text%3E%3C/svg%3E"
+              alt="Chat Interface"
+            />
+            <p>💬 Chat Interface</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Challenges & Solutions -->
+      <div class="slide slide-8">
+        <h2>🔧 Challenges & Solutions</h2>
+        <div class="challenges">
+          <div class="challenge-item">
+            <h3>❌ Challenge 1: Online Status Showing All Users</h3>
+            <p>
+              Initially, the online status was displaying all users from the
+              database instead of just connected users.
+            </p>
+            <div class="solution">
+              <h4>✅ Solution:</h4>
+              <p>
+                Changed server broadcast to query from the active 'connection'
+                table instead of all users in the database.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <h3>❌ Challenge 2: One-Way Messaging</h3>
+            <p>
+              Messages worked from one user to another but not bidirectionally.
+              Stale connection entries were being retrieved from the database.
+            </p>
+            <div class="solution">
+              <h4>✅ Solution:</h4>
+              <p>
+                Added database sorting to get the most recent connection (ORDER
+                BY id DESC), implemented cleanup of old connections on
+                reconnection, and fixed message routing logic to use the latest
+                connection resource ID.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <h3>❌ Challenge 3: WebRTC Video Signals Broadcasting</h3>
+            <p>
+              Video call offers, answers, and ICE candidates were being
+              broadcast to all users instead of routed to specific recipients.
+            </p>
+            <div class="solution">
+              <h4>✅ Solution:</h4>
+              <p>
+                Modified WebSocket server routing logic to check for 'user_id'
+                on ALL packet types (not just messages), ensuring proper
+                peer-to-peer signal delivery. Auto-selected the caller before
+                creating answer to ensure ICE candidates include proper routing.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <h3>❌ Challenge 4: JavaScript Bootstrap Initialization</h3>
+            <p>
+              Error: "bootstrap is not defined" when clicking video button
+              because Bootstrap library was referenced before it was loaded.
+            </p>
+            <div class="solution">
+              <h4>✅ Solution:</h4>
+              <p>
+                Moved all event listeners and modal initialization inside
+                jQuery's $(document).ready()) block to ensure all libraries are
+                loaded before being used.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <h3>❌ Challenge 5: WebRTC Object Serialization</h3>
+            <p>
+              Error: "offer.toJSON is not a function" because
+              RTCSessionDescription objects don't have a .toJSON() method in
+              modern browsers.
+            </p>
+            <div class="solution">
+              <h4>✅ Solution:</h4>
+              <p>
+                Removed unnecessary .toJSON() calls - RTCSessionDescriptionInit
+                objects are already serializable by JSON.stringify(). Applied
+                fix to offer, answer, and ICE candidate objects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: Conclusion -->
+      <div class="slide slide-9">
+        <h2>🎯 Conclusion</h2>
+        <p>
+          LinkUp is a fully functional real-time communication platform
+          demonstrating advanced web technologies including WebSocket and
+          WebRTC.
+        </p>
+        <p>
+          All critical issues have been resolved, and the application is now
+          stable for real-time messaging and video calling.
+        </p>
+        <p class="final-msg">Thank You! 🙏</p>
+      </div>
+    </div>
+  </body>
+</html>
